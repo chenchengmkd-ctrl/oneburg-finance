@@ -43,6 +43,11 @@ npm run dev
 - `sales:{YYYY-MM-DD}` / `cashflow:{YYYY-MM-DD}` - Squareの出数・客数・現金内訳。**ボットが書き、アプリは読むだけ**
 - `staff` - スタッフ台帳。**勤怠アプリが書き、このアプリは読むだけ**
 
+#### 合言葉（2026-12）
+`birdmen_kv` は、公開されている anon キーだけでは読み書きできない（RLS で `x-birdmen-key` ヘッダーの合言葉を確かめる。`public.birdmen_key_ok()`）。
+アプリは端末ごとに最初の1回だけ合言葉を入れてもらい（`components/common/PassGate.tsx`）、localStorage に覚えて `supabaseClient.ts` がヘッダーに付ける。
+リンクの末尾 `#k=合言葉` で開いても覚える。合言葉そのものはコードにも環境変数にも置かない（ビルドに入ると公開されるため）。
+
 #### ⚠️ 保存時の鉄則（他アプリを壊さないため）
 `birdmen:report:{date}` は **LINEボット・勤怠アプリ・このアプリの3者が同じJSONを丸ごと上書き**する。
 そのため保存は必ず「読み込んだreportオブジェクトをそのまま持ち回り、必要なフィールドだけ差し替える」形にすること。
